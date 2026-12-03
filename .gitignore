@@ -43,8 +43,5 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Gerado no build por scripts/check-cv.mjs
-/src/app/content/cv-availability.ts
-
 # Lighthouse CI
 /.lighthouseci
