@@ -1,6 +1,6 @@
 name: Deploy (GitHub Pages)
 
-# O site é HTML, CSS e JavaScript escritos à mão: não há build.
+# O site é só HTML escrito à mão: não há build.
 # A pasta site/ é publicada como está.
 on:
   push:
