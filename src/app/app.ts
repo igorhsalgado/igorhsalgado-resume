@@ -1,8 +1,11 @@
-import { PlatformLocation } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DOCUMENT, PlatformLocation, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angular/core';
 import { EN } from './content/en';
 import { PT } from './content/pt';
 import { Home } from './home';
+
+/** /en, /en/ ou /en/index.html. */
+const EN_PATH = /\/en(\/(index\.html)?)?$/;
 
 @Component({
   selector: 'app-root',
@@ -13,9 +16,19 @@ import { Home } from './home';
 export class App {
   private readonly location = inject(PlatformLocation);
 
-  /** /en/ (com ou sem barra final) é inglês; o resto é português. */
   protected readonly content = {
-    ...(/\/en\/?$/.test(this.location.pathname) ? EN : PT),
+    ...(this.isEnglish() ? EN : PT),
     base: this.location.getBaseHrefFromDOM() ?? '/',
   };
+
+  /**
+   * No navegador vale o idioma que o prerender gravou em <html lang>, que não
+   * depende de como a URL foi escrita. No prerender, vale o caminho da rota.
+   */
+  private isEnglish(): boolean {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
+      return inject(DOCUMENT).documentElement.lang === EN.htmlLang;
+    }
+    return EN_PATH.test(this.location.pathname);
+  }
 }
