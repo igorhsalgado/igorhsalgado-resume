@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
 import { SiteContent } from './content/model';
 import { CV_AVAILABLE } from './content/cv-availability';
@@ -10,12 +11,14 @@ import { Hero } from './components/hero';
 import { ProjectCard } from './components/project-card';
 import { StackGroups } from './components/stack-groups';
 import { SeoService } from './services/seo.service';
+import { handleInPageAnchor } from './shared/in-page-anchor';
 
 /** A página inteira, num idioma. O conteúdo vem da rota (data.content). */
 @Component({
   selector: 'app-home',
   imports: [Header, Hero, About, ProjectCard, ExperienceTimeline, StackGroups, ContactBar, Footer],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(click)': 'onClick($event)' },
   template: `
     @let c = content();
     <a class="skip" [href]="c.base + c.home + '#conteudo'">{{ c.ui.skipToContent }}</a>
@@ -82,8 +85,13 @@ export class Home implements OnInit {
   readonly content = input.required<SiteContent>();
   protected readonly cvAvailable = computed(() => CV_AVAILABLE[this.content().lang]);
   private readonly seo = inject(SeoService);
+  private readonly doc = inject(DOCUMENT);
 
   ngOnInit(): void {
     this.seo.apply(this.content());
+  }
+
+  protected onClick(event: MouseEvent): void {
+    handleInPageAnchor(event, this.doc);
   }
 }

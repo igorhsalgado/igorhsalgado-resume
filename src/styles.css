@@ -267,3 +267,4 @@ html:not(.js) .js-only { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+[tabindex="-1"]:focus { outline: none; }
