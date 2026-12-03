@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { SiteContent } from '../content/model';
-import { DownloadIcon } from './download-icon';
+import { DownloadIcon } from '../shared/download-icon';
 
 /** Faixa de contato: e-mail (com botão copiar), CV, GitHub e LinkedIn. */
 @Component({

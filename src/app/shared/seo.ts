@@ -4,11 +4,11 @@ import { Meta, Title } from '@angular/platform-browser';
 import { SiteContent } from '../content/model';
 import { EN } from '../content/en';
 import { PT } from '../content/pt';
-import { SITE_NAME, SITE_URL } from '../content/shared';
+import { SITE_NAME, SITE_URL } from '../content/site';
 
 /** Title, description, canonical, hreflang, Open Graph e Twitter card por idioma. Roda no prerender. */
 @Injectable({ providedIn: 'root' })
-export class SeoService {
+export class Seo {
   private readonly doc = inject(DOCUMENT);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);

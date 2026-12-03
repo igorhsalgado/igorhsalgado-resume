@@ -58,7 +58,7 @@ src/app/content/pt.ts      português (/)
 src/app/content/en.ts      inglês (/en/)
 ```
 
-Os componentes (`src/app/components/`) só desenham o que vem desses arquivos: Header (seletor PT|EN e tema), Hero, About, ProjectCard, ExperienceTimeline, StackGroups, ContactBar e Footer.
+Os componentes só desenham o que vem desses arquivos: Header (seletor PT|EN e tema) e Footer em `src/app/layout/`; Hero, About, ProjectCard, ExperienceTimeline, StackGroups e ContactBar em `src/app/home/`.
 
 <h3>Currículo (botão "Baixar CV")</h3>
 
@@ -67,11 +67,11 @@ Coloque os PDFs em `public/cv/`:
 - `public/cv/igor-salgado-cv.pdf` (português)
 - `public/cv/igor-salgado-cv-en.pdf` (inglês)
 
-O `npm run build` confere quais arquivos existem (`scripts/check-cv.mjs`) e só mostra o botão no idioma cujo PDF está lá, para não publicar link quebrado.
+O `npm run build` (e o `npm start`) confere quais arquivos existem (`scripts/check-cv.mjs`, que passa o resultado ao Angular com `--define`) e só mostra o botão no idioma cujo PDF está lá, para não publicar link quebrado. Rodando `ng build` ou `ng serve` direto, o botão não aparece.
 
 <h3>SEO e imagem de compartilhamento</h3>
 
-Title, description, canonical, hreflang (pt-BR, en, x-default), Open Graph e Twitter card são definidos por idioma no prerender (`src/app/services/seo.service.ts`). `public/sitemap.xml` e `public/robots.txt` vão junto no build. A imagem `public/og.png` (1200x630) é gerada por `scripts/generate-og.cjs` com Playwright (`npm run og`, com o Playwright instalado).
+Title, description, canonical, hreflang (pt-BR, en, x-default), Open Graph e Twitter card são definidos por idioma no prerender (`src/app/shared/seo.ts`). `public/sitemap.xml` e `public/robots.txt` vão junto no build. A imagem `public/og.png` (1200x630) é gerada por `scripts/generate-og.cjs` com Playwright (`npm run og`, com o Playwright instalado).
 
 <h3>Deploy e CI</h3>
 
@@ -84,9 +84,16 @@ Configuração necessária (uma vez só): **Settings → Pages → Build and dep
 <h3>Estrutura</h3>
 
 ```text
-src/app/content/     conteúdo em pt e en
-src/app/components/  componentes da página
-src/app/services/    tema (claro/escuro) e SEO
+src/app/
+  app.ts                    raiz: escolhe o idioma e mostra a página
+  app.config.ts             providers do navegador (hidratação)
+  app.config.server.ts      providers do prerender
+  app.routes.server.ts      rotas pré-renderizadas (/ e /en/)
+  home/                     a página: home, hero, about, project-card,
+                            experience-timeline, stack-groups, contact-bar
+  layout/                   header, footer e theme (tema claro/escuro)
+  shared/                   download-icon, seo e in-page-anchor
+  content/                  model, pt, en, site (URLs e contatos) e cv-availability
 src/styles.css       estilos globais
 public/              arquivos copiados como estão (foto, favicon, og.png, sitemap, robots, cv/)
 scripts/             check-cv, serve-dist e generate-og

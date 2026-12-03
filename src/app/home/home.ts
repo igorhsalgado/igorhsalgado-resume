@@ -1,17 +1,17 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
-import { SiteContent } from './content/model';
-import { CV_AVAILABLE } from './content/cv-availability';
-import { About } from './components/about';
-import { ContactBar } from './components/contact-bar';
-import { ExperienceTimeline } from './components/experience-timeline';
-import { Footer } from './components/footer';
-import { Header } from './components/header';
-import { Hero } from './components/hero';
-import { ProjectCard } from './components/project-card';
-import { StackGroups } from './components/stack-groups';
-import { SeoService } from './services/seo.service';
-import { handleInPageAnchor } from './shared/in-page-anchor';
+import { SiteContent } from '../content/model';
+import { CV_AVAILABLE } from '../content/cv-availability';
+import { About } from './about';
+import { ContactBar } from './contact-bar';
+import { ExperienceTimeline } from './experience-timeline';
+import { Footer } from '../layout/footer';
+import { Header } from '../layout/header';
+import { Hero } from './hero';
+import { ProjectCard } from './project-card';
+import { StackGroups } from './stack-groups';
+import { Seo } from '../shared/seo';
+import { handleInPageAnchor } from '../shared/in-page-anchor';
 
 /** A página inteira, num idioma. O conteúdo vem da rota (data.content). */
 @Component({
@@ -84,7 +84,7 @@ import { handleInPageAnchor } from './shared/in-page-anchor';
 export class Home implements OnInit {
   readonly content = input.required<SiteContent>();
   protected readonly cvAvailable = computed(() => CV_AVAILABLE[this.content().lang]);
-  private readonly seo = inject(SeoService);
+  private readonly seo = inject(Seo);
   private readonly doc = inject(DOCUMENT);
 
   ngOnInit(): void {

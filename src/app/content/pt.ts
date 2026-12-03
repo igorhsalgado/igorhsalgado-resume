@@ -1,5 +1,5 @@
 import { SiteContent } from './model';
-import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO } from './shared';
+import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO } from './site';
 
 export const PT: SiteContent = {
   lang: 'pt',

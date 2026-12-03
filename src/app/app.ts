@@ -2,7 +2,7 @@ import { DOCUMENT, PlatformLocation, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angular/core';
 import { EN } from './content/en';
 import { PT } from './content/pt';
-import { Home } from './home';
+import { Home } from './home/home';
 
 /** /en, /en/ ou /en/index.html. */
 const EN_PATH = /\/en(\/(index\.html)?)?$/;

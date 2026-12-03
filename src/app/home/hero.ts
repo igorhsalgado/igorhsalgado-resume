@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SiteContent } from '../content/model';
-import { DownloadIcon } from './download-icon';
+import { DownloadIcon } from '../shared/download-icon';
 
 @Component({
   selector: 'section[app-hero]',

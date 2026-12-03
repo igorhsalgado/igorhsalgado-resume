@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { SiteContent } from '../content/model';
-import { ThemeService } from '../services/theme.service';
+import { Theme } from './theme';
 
 /** Cabeçalho fixo: marca, navegação (com menu no celular), seletor PT|EN e tema. */
 @Component({
@@ -61,6 +61,6 @@ import { ThemeService } from '../services/theme.service';
 })
 export class Header {
   readonly content = input.required<SiteContent>();
-  protected readonly theme = inject(ThemeService);
+  protected readonly theme = inject(Theme);
   protected readonly menuOpen = signal(false);
 }

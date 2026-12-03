@@ -1,7 +1,7 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 
-export type Theme = 'light' | 'dark';
+export type ColorScheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
 
@@ -11,12 +11,12 @@ const STORAGE_KEY = 'theme';
  * Um script inline no index.html aplica o tema salvo antes da primeira pintura.
  */
 @Injectable({ providedIn: 'root' })
-export class ThemeService {
+export class Theme {
   private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** Tema escolhido explicitamente; null = seguir o sistema. */
-  readonly theme = signal<Theme | null>(this.readStored());
+  readonly theme = signal<ColorScheme | null>(this.readStored());
 
   constructor() {
     effect(() => {
@@ -38,14 +38,14 @@ export class ThemeService {
     this.theme.set(this.effectiveTheme() === 'dark' ? 'light' : 'dark');
   }
 
-  private effectiveTheme(): Theme {
+  private effectiveTheme(): ColorScheme {
     const explicit = this.theme();
     if (explicit) return explicit;
     const prefersDark = this.doc.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches;
     return prefersDark ? 'dark' : 'light';
   }
 
-  private readStored(): Theme | null {
+  private readStored(): ColorScheme | null {
     if (!this.isBrowser) return null;
     try {
       const value = localStorage.getItem(STORAGE_KEY);
