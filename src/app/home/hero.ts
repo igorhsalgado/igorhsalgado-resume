@@ -7,6 +7,23 @@ import { DownloadIcon } from '../shared/download-icon';
   imports: [DownloadIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'hero' },
+  // Entrada única ao carregar: só CSS, roda também sem JavaScript e termina visível.
+  styles: `
+    .hero-c {
+      animation: hero-in 300ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+    }
+    @keyframes hero-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-c {
+        animation: none;
+      }
+    }
+  `,
   template: `
     @let c = content();
     <div class="wrap">
