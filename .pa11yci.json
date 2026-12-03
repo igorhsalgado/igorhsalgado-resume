@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "runners": [
+      "axe"
+    ],
+    "standard": "WCAG2AA",
+    "timeout": 30000,
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox",
+        "--disable-dev-shm-usage"
+      ]
+    },
+    "levelCapWhenNeedsReview": "warning"
+  },
+  "urls": [
+    "http://localhost:4300/igorhsalgado-resume/",
+    "http://localhost:4300/igorhsalgado-resume/en/",
+    {
+      "url": "http://localhost:4300/igorhsalgado-resume/en/",
+      "actions": [
+        "click element button.toggle",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Igor Salgado</title>
+    <base href="/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/igorhsalgado-resume/favicon.svg" />
+    <script>
+      // Antes da primeira pintura: aplica o tema salvo e marca que há JavaScript.
+      (function (r) {
+        r.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') r.dataset.theme = t;
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

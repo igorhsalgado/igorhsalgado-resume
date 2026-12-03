@@ -1,7 +1,6 @@
 name: Deploy (GitHub Pages)
 
-# O site é só HTML escrito à mão: não há build.
-# A pasta site/ é publicada como está.
+# Gera o site Angular (prerender estático de / e /en/) e publica no GitHub Pages.
 on:
   push:
     branches: [main]
@@ -9,28 +8,48 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+      # O prebuild confere quais PDFs do CV existem em public/cv/.
+      - name: Build
+        run: npm run build
+
       - name: Upload do site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: dist/portfolio/browser
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
