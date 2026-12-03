@@ -6,11 +6,10 @@ import { SiteContent } from '../content/model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'foot' },
   template: `
-    @let c = content();
-    @let f = c.footer;
+    @let f = content().footer;
     <div class="wrap foot-in">
       <span>{{ f.copyright }}</span>
-      <span>{{ f.builtWith }} · <a [href]="c.base + f.c1.href">{{ f.c1.label }}</a></span>
+      <span>{{ f.builtWith }}</span>
     </div>
   `,
 })

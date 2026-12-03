@@ -155,7 +155,6 @@ export const PT: SiteContent = {
   footer: {
     copyright: '© 2026 Igor Hermann Salgado',
     builtWith: 'feito com Angular',
-    c1: { label: 'versão C1 (só HTML)', href: 'c1/' },
   },
   social: { github: GITHUB_URL, linkedin: LINKEDIN_URL },
 };

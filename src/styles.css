@@ -226,8 +226,6 @@ html:not(.js) .js-only { display: none; }
 /* ---- Rodapé ---- */
 .foot { padding: 24px 0 40px; font: 400 12px var(--f-mono); color: var(--ink2); }
 .foot-in { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.foot a { color: var(--ink2); }
-.foot a:hover { color: var(--accent); }
 
 /* ---- Responsivo ---- */
 @media (max-width: 900px) {

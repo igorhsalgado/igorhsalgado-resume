@@ -1,7 +1,6 @@
 <h1 align="center" style="font-weight: bold;">igorhsalgado-resume 💻</h1>
 
 <p align="center">
- <a href="#trabalho">Trabalho C1</a> •
  <a href="#tech">Tecnologias</a> •
  <a href="#started">Como rodar</a> •
  <a href="#colab">Colaboradores</a> •
@@ -14,14 +13,7 @@
 
 <h3 align="center">🌐 Site publicado: <a href="https://igorhsalgado.github.io/igorhsalgado-resume/">https://igorhsalgado.github.io/igorhsalgado-resume/</a></h3>
 
-<p align="center">English: <a href="https://igorhsalgado.github.io/igorhsalgado-resume/en/">/en/</a> · Trabalho C1 (versão só HTML): <a href="https://igorhsalgado.github.io/igorhsalgado-resume/c1/">/c1/</a></p>
-
-<h2 id="trabalho">📋 Trabalho C1 — Portfólio Pessoal em HTML</h2>
-
-A entrega do Trabalho C1 (site de uma página, só HTML semântico, sem CSS e sem JavaScript) está preservada de duas formas:
-
-- **Publicada em [`/c1/`](https://igorhsalgado.github.io/igorhsalgado-resume/c1/)**: os arquivos ficam em `public/c1/` e são copiados como estão para o build.
-- **Tag `trabalho-c1`**: aponta para o commit da `main` com o merge do PR #14, o estado exato da entrega.
+<p align="center">English: <a href="https://igorhsalgado.github.io/igorhsalgado-resume/en/">/en/</a></p>
 
 <h2 id="tech">💻 Tecnologias</h2>
 
@@ -96,8 +88,7 @@ src/app/content/     conteúdo em pt e en
 src/app/components/  componentes da página
 src/app/services/    tema (claro/escuro) e SEO
 src/styles.css       estilos globais
-public/              arquivos copiados como estão (foto, favicon, og.png, sitemap, robots, cv/, c1/)
-public/c1/           Trabalho C1, a versão só HTML
+public/              arquivos copiados como estão (foto, favicon, og.png, sitemap, robots, cv/)
 scripts/             check-cv, serve-dist e generate-og
 ```
 

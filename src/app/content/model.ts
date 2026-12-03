@@ -126,6 +126,6 @@ export interface SiteContent {
   experience: { title: string; aside: string; items: TimelineItem[] };
   stack: { title: string; groups: StackGroup[] };
   contact: { title: string; label: string; email: string };
-  footer: { copyright: string; builtWith: string; c1: Link };
+  footer: { copyright: string; builtWith: string };
   social: { github: string; linkedin: string };
 }
