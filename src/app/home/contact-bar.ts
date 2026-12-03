@@ -1,18 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { SiteContent } from '../content/model';
 import { DownloadIcon } from '../shared/download-icon';
+import { Reveal } from '../shared/reveal';
 
 /** Faixa de contato: e-mail (com botão copiar), CV, GitHub e LinkedIn. */
 @Component({
   selector: 'section[app-contact-bar]',
-  imports: [DownloadIcon],
+  imports: [DownloadIcon, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'sec contact', id: 'contato' },
   template: `
     @let c = content();
     <div class="wrap">
       <h2 class="sr">{{ c.contact.title }}</h2>
-      <div class="contact-box">
+      <div class="contact-box" appReveal>
         <div class="cb-left">
           <span class="cb-label">{{ c.contact.label }}</span>
           <a class="cb-mail" [href]="'mailto:' + c.contact.email">{{ c.contact.email }}</a>

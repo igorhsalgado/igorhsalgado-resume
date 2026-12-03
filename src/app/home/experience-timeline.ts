@@ -1,15 +1,21 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TimelineItem } from '../content/model';
+import { Reveal } from '../shared/reveal';
 
-/** Linha do tempo de trabalho e formação, mais recente primeiro. */
+/**
+ * Linha do tempo de trabalho e formação, mais recente primeiro. Cada item
+ * aparece ao rolar (appReveal) e o trecho da linha vertical se desenha de cima
+ * para baixo (estilos em styles.css).
+ */
 @Component({
   selector: 'ol[app-experience-timeline]',
+  imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'traj' },
   template: `
     @for (item of items(); track $index) {
       @if (item.type === 'work') {
-        <li class="t-item work">
+        <li class="t-item work" appReveal>
           <span class="t-ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -41,7 +47,7 @@ import { TimelineItem } from '../content/model';
           </div>
         </li>
       } @else {
-        <li class="t-item is-edu">
+        <li class="t-item is-edu" appReveal>
           <span class="t-ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2 9l10-5 10 5-10 5L2 9z" />
