@@ -26,6 +26,11 @@
   --hw: 650;
   --radius: 8px;
   --btn-bg: var(--accent);
+
+  /* Movimento: hover/foco curtos; entrada das seções ao rolar um pouco mais longa. */
+  --dur: 180ms;
+  --dur-reveal: 500ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -79,6 +84,12 @@ body {
 a { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--accent); }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Hover e foco: só cor, opacidade e sombra (nada de layout). */
+a, button {
+  transition-property: color, background-color, border-color, text-decoration-color, opacity, box-shadow;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
 ol, ul { list-style: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, h4 { font-family: var(--f-head); font-weight: var(--hw); letter-spacing: var(--hls); }
@@ -102,16 +113,17 @@ html:not(.js) .js-only { display: none; }
 .brand { font-weight: 600; text-decoration: none; font-size: 15px; }
 .nav { display: flex; gap: 24px; font-size: 14px; }
 .nav a { text-decoration: none; color: var(--ink2); }
-.nav a:hover { color: var(--ink); }
+.nav a:hover, .nav a:focus-visible { color: var(--ink); }
 .mast-right { display: flex; align-items: center; gap: 12px; }
 .toggle { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; font-size: 15px; }
+.toggle:hover, .toggle:focus-visible { border-color: var(--ink2); background: var(--bg2); }
 .menu-btn { display: none; place-items: center; }
 .menu-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .langsw { display: inline-flex; align-items: center; font: 500 12px var(--f-mono); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
 .langsw > * { padding: 7px 9px; text-decoration: none; color: var(--ink2); }
 .langsw > * + * { border-left: 1px solid var(--rule); }
 .langsw [aria-current] { color: var(--ink); background: var(--bg2); }
-.langsw a:hover { color: var(--accent); }
+.langsw a:hover, .langsw a:focus-visible { color: var(--accent); }
 
 /* ---- Hero ---- */
 .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); background: radial-gradient(800px 320px at 85% 0%, var(--accent-soft), transparent 70%); }
@@ -129,11 +141,11 @@ html:not(.js) .js-only { display: none; }
 
 /* ---- Botões ---- */
 .btn { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; text-decoration: none; padding: 10px 16px; border-radius: var(--radius); border: 1px solid var(--rule); color: var(--ink); background: var(--bg); }
-.btn:hover { border-color: var(--ink2); color: var(--ink); }
+.btn:hover, .btn:focus-visible { border-color: var(--ink2); color: var(--ink); background: var(--bg2); }
 .btn.pri { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
-.btn.pri:hover { opacity: 0.9; color: var(--btn-ink); }
+.btn.pri:hover, .btn.pri:focus-visible { opacity: 0.9; color: var(--btn-ink); background: var(--btn-bg); box-shadow: 0 4px 14px -6px var(--accent); }
 .btn.cv { border-color: var(--accent); color: var(--accent); }
-.btn.cv:hover { background: var(--accent-soft); color: var(--accent); }
+.btn.cv:hover, .btn.cv:focus-visible { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .btn svg, .cb-icons svg { width: 16px; height: 16px; margin-right: 6px; }
 
 /* ---- Índice de projetos ---- */
@@ -141,7 +153,7 @@ html:not(.js) .js-only { display: none; }
 .toc ol { display: grid; grid-template-columns: repeat(2, 1fr); }
 .toc li + li { border-left: 1px solid var(--rule); }
 .toc a { display: block; padding: 20px 24px 22px; text-decoration: none; height: 100%; }
-.toc a:hover { background: var(--bg2); color: var(--ink); }
+.toc a:hover, .toc a:focus-visible { background: var(--accent-soft); color: var(--ink); }
 .toc .n { font: 500 12px var(--f-mono); color: var(--accent); }
 .toc .t { display: block; font-family: var(--f-head); font-weight: var(--hw); font-size: 17px; margin-top: 6px; line-height: 1.2; }
 .toc .s { display: block; font-size: 13px; color: var(--ink2); margin-top: 4px; }
@@ -157,7 +169,12 @@ html:not(.js) .js-only { display: none; }
 .prose { max-width: 68ch; font-size: 18px; line-height: 1.7; }
 
 /* ---- Projetos ---- */
-.case { display: grid; grid-template-columns: 240px 1fr; gap: 56px; border: 1px solid var(--rule); border-radius: 12px; padding: 32px; margin-top: 16px; background: var(--bg); }
+.case { display: grid; grid-template-columns: 240px 1fr; gap: 56px; border: 1px solid var(--rule); border-radius: 12px; padding: 32px; margin-top: 16px; background: var(--bg); transition: translate var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+/* `translate` (e não `transform`) para não brigar com a entrada ao rolar, que usa `transform`. */
+@media (hover: hover) {
+  .case:hover { translate: 0 -3px; }
+}
+.case:hover, .case:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--ink) 45%, transparent); }
 .case-meta { border-right: 1px solid var(--rule); padding-right: 24px; }
 .case-n { font: 500 12px var(--f-mono); color: var(--accent); }
 .case-meta dl { margin-top: 18px; display: grid; gap: 14px; font-size: 14px; }
@@ -179,7 +196,7 @@ html:not(.js) .js-only { display: none; }
 .traj { position: relative; max-width: 860px; }
 .t-item { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding-bottom: 36px; }
 .t-item:last-child { padding-bottom: 0; }
-.t-item:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--rule); }
+.t-item:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--rule); transform-origin: top; }
 .t-ic { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--rule); color: var(--ink); }
 .t-ic svg { width: 22px; height: 22px; }
 .work .t-ic { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -216,16 +233,29 @@ html:not(.js) .js-only { display: none; }
 .cb-label { font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink2); }
 .cb-mail { font-size: 15px; font-weight: 500; word-break: break-all; }
 .copy { font: 500 12px var(--f-mono); border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
-.copy:hover { border-color: var(--accent); color: var(--accent); }
+.copy:hover, .copy:focus-visible { border-color: var(--accent); color: var(--accent); }
 .cb-icons { display: flex; gap: 8px; }
 .cb-icons a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--bg); border-radius: 8px; padding: 7px 12px; }
-.cb-icons a:hover { border-color: var(--accent); color: var(--accent); }
+.cb-icons a:hover, .cb-icons a:focus-visible { border-color: var(--accent); color: var(--accent); }
 .contact-box .cv-link { color: var(--accent); border-color: var(--accent); }
-.contact-box .cv-link:hover { background: var(--accent-soft); }
+.contact-box .cv-link:hover, .contact-box .cv-link:focus-visible { background: var(--accent-soft); }
 
 /* ---- Rodapé ---- */
 .foot { padding: 24px 0 40px; font: 400 12px var(--f-mono); color: var(--ink2); }
 .foot-in { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* ---- Entrada ao rolar (diretiva appReveal, src/app/shared/reveal.ts) ----
+ * O HTML pré-renderizado não tem estas classes: sem JavaScript tudo fica visível.
+ * Só opacity e transform, para não mexer no layout (CLS). */
+.rv-ready { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); }
+.rv-ready.rv-in { opacity: 1; transform: none; }
+.case.rv-ready { transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease), translate var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+/* Linha da Experiência: cada trecho se desenha de cima para baixo. */
+.t-item.rv-ready::before { transform: scaleY(0); transition: transform 700ms var(--ease) 150ms; }
+.t-item.rv-in::before { transform: none; }
+@media print {
+  .rv-ready, .t-item.rv-ready::before { opacity: 1; transform: none; }
+}
 
 /* ---- Responsivo ---- */
 @media (max-width: 900px) {
@@ -266,5 +296,8 @@ html:not(.js) .js-only { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv-ready, .t-item.rv-ready::before { opacity: 1; transform: none; }
+  .case:hover { translate: none; }
 }
 [tabindex="-1"]:focus { outline: none; }

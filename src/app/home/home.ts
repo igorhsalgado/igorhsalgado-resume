@@ -12,11 +12,22 @@ import { ProjectCard } from './project-card';
 import { StackGroups } from './stack-groups';
 import { Seo } from '../shared/seo';
 import { handleInPageAnchor } from '../shared/in-page-anchor';
+import { Reveal } from '../shared/reveal';
 
 /** A página inteira, num idioma. O conteúdo vem da rota (data.content). */
 @Component({
   selector: 'app-home',
-  imports: [Header, Hero, About, ProjectCard, ExperienceTimeline, StackGroups, ContactBar, Footer],
+  imports: [
+    Header,
+    Hero,
+    About,
+    ProjectCard,
+    ExperienceTimeline,
+    StackGroups,
+    ContactBar,
+    Footer,
+    Reveal,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(click)': 'onClick($event)' },
   template: `
@@ -44,20 +55,25 @@ import { handleInPageAnchor } from '../shared/in-page-anchor';
 
       <section class="sec" id="projetos">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" appReveal>
             <p class="eyebrow">{{ c.ui.sectionLabel }} 02</p>
             <h2>{{ c.projects.title }}</h2>
             <span class="sec-aside">{{ c.projects.aside }}</span>
           </div>
           @for (p of c.projects.items; track p.id) {
-            <article app-project-card [project]="p" [privateLabel]="c.ui.privateSource"></article>
+            <article
+              app-project-card
+              appReveal
+              [project]="p"
+              [privateLabel]="c.ui.privateSource"
+            ></article>
           }
         </div>
       </section>
 
       <section class="sec" id="experiencia">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" appReveal>
             <p class="eyebrow">{{ c.ui.sectionLabel }} 03</p>
             <h2>{{ c.experience.title }}</h2>
             <span class="sec-aside">{{ c.experience.aside }}</span>
@@ -68,11 +84,11 @@ import { handleInPageAnchor } from '../shared/in-page-anchor';
 
       <section class="sec" id="stack">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" appReveal>
             <p class="eyebrow">{{ c.ui.sectionLabel }} 04</p>
             <h2>{{ c.stack.title }}</h2>
           </div>
-          <dl app-stack-groups [groups]="c.stack.groups"></dl>
+          <dl app-stack-groups appReveal [groups]="c.stack.groups"></dl>
         </div>
       </section>
 
