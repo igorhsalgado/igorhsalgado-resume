@@ -17,7 +17,48 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Tags bem fechadas, ids únicos, links internos e arquivos locais existentes,
-      # e nada de CSS ou JavaScript (o site é só HTML). Só Python, sem dependências.
-      - name: Verificar o site
-        run: python3 .github/scripts/verificar_site.py site
+      - name: Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # Falha se o bundle inicial passar dos budgets do angular.json.
+      - name: Build
+        run: npm run build
+
+      - name: Validar HTML gerado (html-validate)
+        run: npm run validate:html
+
+      # O site é servido em /igorhsalgado-resume/: monta essa estrutura para
+      # o lychee resolver os links absolutos internos sem rede.
+      - name: Preparar pasta para checagem de links
+        run: |
+          mkdir -p _site
+          cp -r dist/portfolio/browser _site/igorhsalgado-resume
+
+      - name: Links internos (lychee, offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --offline
+            --no-progress
+            --root-dir ${{ github.workspace }}/_site
+            --exclude 'styles-[A-Z0-9]+\.css$'
+            --exclude 'main-[A-Z0-9]+\.js$'
+            '_site/**/*.html'
+
+      - name: Servir o build localmente
+        run: |
+          node scripts/serve-dist.mjs &
+          for i in $(seq 1 30); do curl -sf http://localhost:4300/igorhsalgado-resume/ >/dev/null && break; sleep 1; done
+
+      - name: Acessibilidade (pa11y-ci + axe)
+        run: npm run test:a11y
+
+      - name: Lighthouse CI
+        run: npm run test:lighthouse

@@ -1,0 +1,43 @@
+{
+  "name": "igorhsalgado-resume",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "prestart": "node scripts/check-cv.mjs",
+    "start": "ng serve",
+    "prebuild": "node scripts/check-cv.mjs",
+    "build": "ng build",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "validate:html": "html-validate \"dist/portfolio/browser/**/index.html\"",
+    "test:a11y": "pa11y-ci",
+    "og": "node scripts/generate-og.cjs",
+    "test:lighthouse": "lhci autorun"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@lhci/cli": "^0.16.1",
+    "@types/node": "^22.12.0",
+    "html-validate": "^11.25.0",
+    "pa11y-ci": "^5.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2"
+  }
+}
