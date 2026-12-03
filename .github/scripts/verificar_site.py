@@ -3,13 +3,13 @@
 Confere:
   - tags HTML abertas e fechadas na ordem certa;
   - ids únicos e links internos (#algo) apontando para ids que existem;
-  - arquivos locais citados no HTML (href, src, srcset) e no CSS (url(...));
-  - nenhum script ou folha de estilo vindo de outro site (a página abre offline).
+  - arquivos locais citados no HTML (href, src, srcset);
+  - o site é só HTML: nenhum arquivo .css ou .js, nenhuma tag <style> ou
+    <script>, nenhum atributo style="" e nenhum <link rel="stylesheet">.
 
 Uso: python3 .github/scripts/verificar_site.py [pasta]   (padrão: site)
 """
 
-import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -30,6 +30,13 @@ class Leitor(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        linha = self.getpos()[0]
+        if tag in ("script", "style"):
+            self.erros.append(f"linha {linha}: <{tag}> não é permitido (o site é só HTML)")
+        if "style" in a:
+            self.erros.append(f"linha {linha}: atributo style em <{tag}> não é permitido (o site é só HTML)")
+        if tag == "link" and "stylesheet" in (a.get("rel") or "").lower().split():
+            self.erros.append(f"linha {linha}: <link rel=\"stylesheet\"> não é permitido (o site é só HTML)")
         if tag not in VAZIOS and self.pilha is not None:
             self.pilha.append((tag, self.getpos()[0]))
         if a.get("id"):
@@ -61,17 +68,11 @@ class Leitor(HTMLParser):
     def anotar(self, url, tag):
         u = urlparse(url)
         if u.scheme in ("http", "https", "mailto"):
-            if tag in ("script", "link") and u.scheme != "mailto" and not self.e_meta_link():
-                self.erros.append(f"<{tag}> carrega algo de fora: {url}")
             return
         if url.startswith("#"):
             self.ancoras.append(url[1:])
         elif url:
             self.arquivos.append(u.path)
-
-    def e_meta_link(self):
-        # <link rel="canonical"> aponta para fora de propósito.
-        return self.get_starttag_text() and 'rel="canonical"' in self.get_starttag_text()
 
 
 def verificar(pasta: Path) -> list[str]:
@@ -88,10 +89,8 @@ def verificar(pasta: Path) -> list[str]:
         erros += [f"{html.name}: link para #{a}, mas esse id não existe" for a in leitor.ancoras if a not in leitor.ids]
         erros += [f"{html.name}: arquivo não encontrado: {f}" for f in leitor.arquivos if not (pasta / f).is_file()]
 
-    for css in sorted(pasta.glob("*.css")):
-        for url in re.findall(r"url\(\s*['\"]?([^'\")]+)", css.read_text(encoding="utf-8")):
-            if not (css.parent / url).is_file():
-                erros.append(f"{css.name}: arquivo não encontrado: {url}")
+    for proibido in sorted(list(pasta.rglob("*.css")) + list(pasta.rglob("*.js"))):
+        erros.append(f"{proibido.relative_to(pasta)}: arquivos CSS e JavaScript não são permitidos (o site é só HTML)")
     return erros
 
 
