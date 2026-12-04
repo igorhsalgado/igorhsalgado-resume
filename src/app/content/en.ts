@@ -1,5 +1,5 @@
 import { SiteContent } from './model';
-import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO } from './site';
+import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO, MARKETFAESA_URL } from './site';
 
 export const EN: SiteContent = {
   lang: 'en',
@@ -60,7 +60,7 @@ export const EN: SiteContent = {
         kind: 'Team project',
         name: 'Dayspot',
         summary:
-          'A scheduling platform where each business gets a public page and customers book without creating an account.',
+          'Online booking for businesses: customers book at any time, and whoever runs the business follows everything from a dashboard.',
         facts: [
           { term: 'Role', value: 'Developer, team of 3' },
           { term: 'Stack', value: '.NET, Angular, EF Core, PostgreSQL' },
@@ -68,18 +68,18 @@ export const EN: SiteContent = {
         ],
         blocks: [
           {
-            heading: 'The problem',
-            text: 'Many businesses share the same application and the same database. One tenant’s data must never be visible to another.',
+            heading: 'The idea',
+            text: 'Make scheduling easy for businesses that work by appointment. Each one gets a public page where customers see open slots and book on their own, at any time, without creating an account.',
           },
           {
-            heading: 'How it’s built',
-            text: '.NET API with EF Core on PostgreSQL and an Angular frontend. The public booking flow requires no sign-up from end customers.',
+            heading: 'For the business',
+            text: 'A dashboard with a full view of the schedule and appointments, plus WhatsApp reminders so customers don’t forget their booking.',
+          },
+          {
+            heading: 'Under the hood',
+            text: '.NET API with EF Core and PostgreSQL, Angular frontend. Many businesses share the same application, and each one’s data is isolated in the database itself with Row Level Security.',
           },
         ],
-        note: {
-          label: 'Technical note',
-          text: 'Tenant isolation is enforced in the database with Row Level Security.',
-        },
         live: { label: 'View live ↗', href: DAYSPOT_URL },
         privateSource: true,
       },
@@ -88,18 +88,24 @@ export const EN: SiteContent = {
         number: '02',
         kind: 'University project',
         name: 'MarketFaesa',
-        summary: 'A campus marketplace for FAESA students.',
+        summary:
+          'A campus marketplace for FAESA, where students from different courses showcase their skills, find opportunities and connect.',
         facts: [
-          { term: 'Role', value: 'Backend' },
+          { term: 'Role', value: 'Backend developer and project resource manager' },
           { term: 'Stack', value: 'Java, Spring Boot, PostgreSQL, React' },
-          { term: 'Status', value: 'In development' },
+          { term: 'Status', value: 'In development · live demo' },
         ],
         blocks: [
           {
+            heading: 'What it does',
+            text: 'Students build a profile, post opportunities and skills, find peers from other courses and chat through messages, with notifications for connections and applications.',
+          },
+          {
             heading: 'My part',
-            text: 'Built the backend foundation: a Spring Boot API with JWT authentication, Spring Security and Flyway database migrations.',
+            text: 'Built the backend: the Spring Boot API behind every screen, with JWT login and Spring Security, and a PostgreSQL database versioned with Flyway migrations. I was also in charge of the project’s resources.',
           },
         ],
+        live: { label: 'View live ↗', href: MARKETFAESA_URL },
         repo: { label: 'Repository on GitHub →', href: MARKETFAESA_REPO },
       },
     ],
