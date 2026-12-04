@@ -1,5 +1,5 @@
 import { SiteContent } from './model';
-import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO } from './site';
+import { DAYSPOT_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, MARKETFAESA_REPO, MARKETFAESA_URL } from './site';
 
 export const PT: SiteContent = {
   lang: 'pt',
@@ -60,7 +60,7 @@ export const PT: SiteContent = {
         kind: 'Projeto em equipe',
         name: 'Dayspot',
         summary:
-          'Plataforma de agendamentos em que cada empresa tem sua página pública e o cliente agenda sem criar conta.',
+          'Agendamento online para estabelecimentos: o cliente marca horário a qualquer hora e quem contrata o serviço acompanha tudo por um painel.',
         facts: [
           { term: 'Papel', value: 'Desenvolvedor, time de 3' },
           { term: 'Stack', value: '.NET, Angular, EF Core, PostgreSQL' },
@@ -68,18 +68,18 @@ export const PT: SiteContent = {
         ],
         blocks: [
           {
-            heading: 'O problema',
-            text: 'Várias empresas dividem a mesma aplicação e o mesmo banco. Os dados de uma não podem aparecer para outra.',
+            heading: 'A proposta',
+            text: 'Facilitar a agenda de quem atende com horário marcado. Cada estabelecimento ganha uma página pública onde o cliente vê os horários livres e agenda sozinho, a qualquer momento, sem criar conta.',
           },
           {
-            heading: 'Como foi construído',
-            text: 'API em .NET com EF Core sobre PostgreSQL, frontend em Angular. O fluxo público de agendamento dispensa cadastro do cliente final.',
+            heading: 'Para o estabelecimento',
+            text: 'Um painel com visão completa da agenda e dos atendimentos, e lembretes enviados pelo WhatsApp para o cliente não esquecer o horário.',
+          },
+          {
+            heading: 'Por baixo',
+            text: 'API em .NET com EF Core e PostgreSQL, frontend em Angular. Vários estabelecimentos dividem a mesma aplicação, e os dados de cada um ficam isolados no próprio banco, com Row Level Security.',
           },
         ],
-        note: {
-          label: 'Nota técnica',
-          text: 'O isolamento entre empresas é garantido no banco, com Row Level Security.',
-        },
         live: { label: 'Ver online ↗', href: DAYSPOT_URL },
         privateSource: true,
       },
@@ -88,18 +88,24 @@ export const PT: SiteContent = {
         number: '02',
         kind: 'Projeto da faculdade',
         name: 'MarketFaesa',
-        summary: 'Marketplace universitário para alunos da FAESA.',
+        summary:
+          'Marketplace universitário da FAESA, onde estudantes de cursos diferentes divulgam habilidades, encontram oportunidades e se conectam.',
         facts: [
-          { term: 'Papel', value: 'Backend' },
+          { term: 'Papel', value: 'Dev backend e gestor de recursos do projeto' },
           { term: 'Stack', value: 'Java, Spring Boot, PostgreSQL, React' },
-          { term: 'Status', value: 'Em desenvolvimento' },
+          { term: 'Status', value: 'Em desenvolvimento · demo online' },
         ],
         blocks: [
           {
+            heading: 'O que faz',
+            text: 'Cada aluno monta seu perfil, publica oportunidades e habilidades, busca colegas de outros cursos e conversa por mensagens, com notificações de conexões e candidaturas.',
+          },
+          {
             heading: 'Minha parte',
-            text: 'Construí a base do backend: API em Spring Boot com autenticação JWT, Spring Security e migrações de banco com Flyway.',
+            text: 'Desenvolvi o backend: a API em Spring Boot que atende todas as telas, com login por JWT e Spring Security, e o banco PostgreSQL versionado por migrations do Flyway. Também fiquei responsável pelos recursos do projeto.',
           },
         ],
+        live: { label: 'Ver online ↗', href: MARKETFAESA_URL },
         repo: { label: 'Repositório no GitHub →', href: MARKETFAESA_REPO },
       },
     ],
