@@ -73,7 +73,7 @@ export const PT: SiteContent = {
           },
           {
             heading: 'Para o estabelecimento',
-            text: 'Um painel com visão completa da agenda e dos atendimentos, e lembretes enviados pelo WhatsApp para o cliente não esquecer o horário.',
+            text: 'Um painel com visão completa da agenda e dos atendimentos. Em breve, lembretes pelo WhatsApp para o cliente não esquecer o horário.',
           },
           {
             heading: 'Por baixo',
