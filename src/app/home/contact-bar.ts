@@ -23,7 +23,7 @@ import { Reveal } from '../shared/reveal';
         </div>
         <div class="cb-icons">
           @if (cvAvailable()) {
-            <a class="cv-link" [href]="c.base + c.cvFile" download><svg app-download-icon></svg>{{ c.ui.downloadCv }}</a>
+            <a class="cv-link" [href]="c.base + c.cvFile" [attr.download]="c.cvFile.split('/').pop()"><svg app-download-icon></svg>{{ c.ui.downloadCv }}</a>
           }
           <a [href]="c.social.github">
             <svg viewBox="0 0 16 16" aria-hidden="true">
