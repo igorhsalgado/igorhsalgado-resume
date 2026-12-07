@@ -73,7 +73,7 @@ export const EN: SiteContent = {
           },
           {
             heading: 'For the business',
-            text: 'A dashboard with a full view of the schedule and appointments, plus WhatsApp reminders so customers don’t forget their booking.',
+            text: 'A dashboard with a full view of the schedule and appointments. Coming soon: WhatsApp reminders so customers don’t miss their booking.',
           },
           {
             heading: 'Under the hood',
