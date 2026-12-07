@@ -39,7 +39,7 @@ import { DownloadIcon } from '../shared/download-icon';
           <div class="actions">
             <a class="btn pri" [href]="c.base + c.home + c.hero.primaryCta.href">{{ c.hero.primaryCta.label }}</a>
             @if (cvAvailable()) {
-              <a class="btn cv" [href]="c.base + c.cvFile" download><svg app-download-icon></svg>{{ c.ui.downloadCv }}</a>
+              <a class="btn cv" [href]="c.base + c.cvFile" [attr.download]="c.cvFile.split('/').pop()"><svg app-download-icon></svg>{{ c.ui.downloadCv }}</a>
             }
             <a class="btn" [href]="c.social.github">GitHub ↗</a>
             <a class="btn" [href]="c.social.linkedin">LinkedIn ↗</a>
