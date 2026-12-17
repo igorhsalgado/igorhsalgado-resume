@@ -31,11 +31,11 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
-    "@lhci/cli": "^0.16.1",
-    "@types/node": "^22.12.0",
-    "html-validate": "^11.25.0",
+    "@lhci/cli": "^0.17.0",
+    "@types/node": "^26.6.12",
+    "html-validate": "^11.29.0",
     "pa11y-ci": "^5.0.0",
-    "prettier": "^3.8.1",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.2"
   }
 }
